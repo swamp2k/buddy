@@ -1,0 +1,36 @@
+; Engine configuration file.
+; Best edited using the editor, but intentionally readable in source control.
+
+config_version=5
+
+[application]
+
+config/name="Desktop Buddy"
+run/main_scene="res://scenes/character_lab.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/stretch/mode="disabled"
+window/per_pixel_transparency/allowed=true
+window/size/transparent=true
+window/size/borderless=true
+window/size/resizable=false
+
+[dotnet]
+
+project/assembly_name="DesktopBuddy"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0, 0, 0, 0)
+
+[rendering/viewport]
+
+transparent_background=true

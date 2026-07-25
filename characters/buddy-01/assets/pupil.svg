@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40">
+  <defs><radialGradient id="p" cx="35%" cy="28%" r="75%"><stop stop-color="#456f72"/><stop offset="1" stop-color="#172c34"/></radialGradient></defs>
+  <ellipse cx="16" cy="20" rx="14" ry="18" fill="url(#p)"/>
+  <ellipse cx="11" cy="12" rx="4.5" ry="6" fill="#d9fffa" opacity=".9"/>
+</svg>
+

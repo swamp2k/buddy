@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "id": "buddy-01",
+  "display_name": "Buddy #1",
+  "rig": "rig.json",
+  "expressions": "expressions.json",
+  "behaviours": "behaviours.json",
+  "primitives": "primitives.json",
+  "personality": "personality.json",
+  "autonomy": "autonomy.json",
+  "semantic_roles": {
+    "head": "head",
+    "body": "body",
+    "primary_eye_left": "eye_left",
+    "primary_eye_right": "eye_right",
+    "pupil_left": "pupil_left",
+    "pupil_right": "pupil_right",
+    "brow_left": "brow_left",
+    "brow_right": "brow_right",
+    "mouth": "mouth",
+    "left_arm": "arm_left",
+    "right_arm": "arm_right",
+    "secondary_expression_left": "antenna_left_stem",
+    "secondary_expression_right": "antenna_right_stem"
+  },
+  "eye_attention": {
+    "eye_tracking": {
+      "pupil_horizontal_limit": 0.18,
+      "pupil_vertical_limit": 0.14,
+      "look_speed": 9.5,
+      "glance_speed": 25.0,
+      "glance_threshold": 0.28
+    },
+    "head_tracking": {
+      "horizontal_position_limit": 7.0,
+      "vertical_position_limit": 5.0,
+      "horizontal_rotation_limit": 4.0,
+      "follow_delay": 0.13,
+      "follow_strength": 0.48,
+      "follow_speed": 4.2,
+      "dead_zone": 0.08,
+      "recruitment_threshold": 0.24
+    },
+    "blink": {
+      "interval_min": 3.0,
+      "interval_max": 7.0,
+      "close_duration": 0.075,
+      "hold_duration": 0.025,
+      "open_duration": 0.11,
+      "double_blink_gap": 0.095
+    },
+    "attention": {
+      "normalization_distance_x": 260.0,
+      "normalization_distance_y": 210.0,
+      "persistence_duration": 0.42,
+      "head_release_delay": 0.24,
+      "return_speed": 2.2
+    },
+    "idle_drift": {
+      "amplitude": 0.09,
+      "speed": 0.65,
+      "pause_min": 1.2,
+      "pause_max": 4.2
+    }
+  },
+  "motion": {
+    "head_tilt_max": 10.0,
+    "body_lean_max": 5.8,
+    "body_lean_distance": 13.0,
+    "squash_max": 0.075,
+    "stretch_max": 0.06,
+    "bounce_height": 15.0,
+    "recoil_strength": 18.0,
+    "grounding_pivot_y": 104.0,
+    "inspect_interest_delay": 0.26,
+    "inspect_tilt_duration": 0.34,
+    "inspect_lean_duration": 0.46,
+    "inspect_release_delay": 0.30,
+    "settle_duration": 0.62
+  },
+  "breathing": {
+    "amplitude": 0.012,
+    "vertical_offset": 1.1,
+    "cycle_min": 3.5,
+    "cycle_max": 4.4,
+    "pause_max": 0.14
+  },
+  "secondary_motion": {
+    "enabled": true,
+    "fixed_step": 0.008333333,
+    "max_delta": 0.05,
+    "teleport_distance": 48.0,
+    "teleport_rotation": 35.0,
+    "components": {
+      "secondary_expression_left": {
+        "source_role": "head",
+        "stiffness": 68.0,
+        "damping": 12.8,
+        "response_strength": 0.72,
+        "max_rotation": 13.0,
+        "motion_threshold": 0.11,
+        "position_threshold": 0.16,
+        "rotation_response": 0.92,
+        "horizontal_response": 0.14,
+        "vertical_response": -0.10,
+        "max_input": 4.6,
+        "pose_stiffness": 72.0,
+        "pose_damping": 11.5,
+        "perk_rotation": 9.5,
+        "droop_rotation": -10.5,
+        "forward_rotation": 6.0,
+        "asymmetry_rotation": 8.0,
+        "bounce_impulse": 43.0,
+        "descendants": [
+          {
+            "node": "antenna_left_tip",
+            "stiffness": 46.0,
+            "damping": 8.6,
+            "response_strength": 0.78,
+            "max_rotation": 17.0,
+            "motion_threshold": 0.07,
+            "position_threshold": 0.26,
+            "rotation_response": 0.80,
+            "horizontal_response": 0.10,
+            "vertical_response": -0.12,
+            "max_input": 5.5,
+            "pose_influence": 0.32
+          }
+        ]
+      },
+      "secondary_expression_right": {
+        "source_role": "head",
+        "stiffness": 70.0,
+        "damping": 13.2,
+        "response_strength": 0.69,
+        "max_rotation": 13.0,
+        "motion_threshold": 0.115,
+        "position_threshold": 0.17,
+        "rotation_response": 0.90,
+        "horizontal_response": 0.135,
+        "vertical_response": 0.10,
+        "max_input": 4.5,
+        "pose_stiffness": 74.0,
+        "pose_damping": 11.8,
+        "perk_rotation": -9.2,
+        "droop_rotation": 10.8,
+        "forward_rotation": -5.8,
+        "asymmetry_rotation": -7.8,
+        "bounce_impulse": 41.5,
+        "descendants": [
+          {
+            "node": "antenna_right_tip",
+            "stiffness": 48.0,
+            "damping": 8.9,
+            "response_strength": 0.75,
+            "max_rotation": 17.0,
+            "motion_threshold": 0.075,
+            "position_threshold": 0.27,
+            "rotation_response": 0.78,
+            "horizontal_response": 0.10,
+            "vertical_response": 0.12,
+            "max_input": 5.4,
+            "pose_influence": 0.31
+          }
+        ]
+      }
+    }
+  }
+}

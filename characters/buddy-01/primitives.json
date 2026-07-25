@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "primitives": {
+    "armLift": {
+      "duration": 0.52,
+      "easing": "ease_in_out",
+      "overshoot": 0.02,
+      "poses": {
+        "left_arm": { "x": -6.0, "y": -16.0, "rotation": 82.0 },
+        "right_arm": { "x": 5.0, "y": -18.0, "rotation": -78.0 }
+      }
+    },
+    "armSpread": {
+      "duration": 0.38,
+      "easing": "ease_out",
+      "overshoot": 0.025,
+      "poses": {
+        "left_arm": { "x": -10.0, "y": -8.0, "rotation": 68.0 },
+        "right_arm": { "x": 9.0, "y": -9.0, "rotation": -64.0 }
+      }
+    },
+    "armTuck": {
+      "duration": 0.34,
+      "easing": "ease_in_out",
+      "overshoot": 0.0,
+      "poses": {
+        "left_arm": { "x": 4.0, "y": 5.0, "rotation": -14.0 },
+        "right_arm": { "x": -4.0, "y": 6.0, "rotation": 13.0 }
+      }
+    },
+    "armReach": {
+      "duration": 0.66,
+      "easing": "overshoot",
+      "overshoot": 0.035,
+      "poses": {
+        "left_arm": { "x": -13.0, "y": -25.0, "rotation": 118.0 },
+        "right_arm": { "x": 11.0, "y": -29.0, "rotation": -112.0 }
+      }
+    },
+    "armReset": {
+      "duration": 0.70,
+      "easing": "damped_spring",
+      "overshoot": 0.025,
+      "poses": {
+        "left_arm": {},
+        "right_arm": {}
+      }
+    }
+  }
+}

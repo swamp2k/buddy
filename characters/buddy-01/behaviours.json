@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "behaviours": {
+    "look_around": {
+      "display_name": "Look Around",
+      "priority": "ambient",
+      "interruptibility": "fully",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.10,
+      "intensity_min": 0.82,
+      "intensity_max": 0.96,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.10,
+          "duration_max": 0.14,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.27, "y": -0.04, "speed": 0.92, "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.55,
+          "duration_max": 0.82,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.34, "y": 0.015, "speed": 0.72, "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.48,
+          "duration_max": 0.68,
+          "actions": [
+            { "type": "attention", "id": "release", "speed": 1.0 }
+          ]
+        }
+      ]
+    },
+    "notice": {
+      "display_name": "Notice",
+      "priority": "normal",
+      "interruptibility": "fully",
+      "target_required": true,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.08,
+      "intensity_min": 0.90,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.12,
+          "duration_max": 0.15,
+          "actions": [
+            { "type": "attention", "id": "target", "speed": 1.0 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.42,
+          "duration_max": 0.55,
+          "actions": [
+            { "type": "expression", "id": "curious_attention", "value": 0.30 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.38,
+          "duration_max": 0.48,
+          "actions": [
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "attention", "id": "target", "speed": 1.0 }
+          ]
+        }
+      ]
+    },
+    "inspect": {
+      "display_name": "Inspect",
+      "priority": "normal",
+      "interruptibility": "soft",
+      "target_required": true,
+      "duration_scale_min": 0.90,
+      "duration_scale_max": 1.12,
+      "intensity_min": 0.82,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.16,
+          "duration_max": 0.20,
+          "actions": [
+            { "type": "attention", "id": "target", "speed": 1.0 }
+          ]
+        },
+        {
+          "phase": "enter",
+          "duration_min": 0.28,
+          "duration_max": 0.34,
+          "actions": [
+            { "type": "motion", "id": "inspect", "duration": 3.2 },
+            { "type": "expression", "id": "curious_attention", "value": 0.68 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.72,
+          "duration_max": 1.00,
+          "actions": [
+            { "type": "attention", "id": "explore", "x": 0.08, "y": -0.045, "speed": 0.82 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.46,
+          "duration_max": 0.72,
+          "actions": [
+            { "type": "attention", "id": "target", "speed": 1.0 },
+            { "type": "blink", "id": "normal", "chance": 0.60 },
+            { "type": "arm", "id": "armSpread", "role": "opposite", "target_relative": true, "intensity": 0.18, "duration": 0.52, "easing": "ease_in_out" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.66,
+          "duration_max": 0.92,
+          "actions": [
+            { "type": "attention", "id": "explore", "x": -0.055, "y": 0.035, "speed": 0.76 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.72,
+          "duration_max": 0.88,
+          "actions": [
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "attention", "id": "target", "speed": 1.0 },
+            { "type": "motion", "id": "settle", "duration": 0.70 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.76, "easing": "damped_spring", "overshoot": 0.02 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "double_take": {
+      "display_name": "Double Take",
+      "priority": "normal",
+      "interruptibility": "soft",
+      "target_required": true,
+      "duration_scale_min": 0.94,
+      "duration_scale_max": 1.06,
+      "intensity_min": 0.88,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.42,
+          "duration_max": 0.50,
+          "actions": [
+            { "type": "attention", "id": "target", "speed": 0.78 },
+            { "type": "expression", "id": "curious", "value": 0.20 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.28,
+          "duration_max": 0.34,
+          "actions": [
+            { "type": "attention", "id": "away", "speed": 0.82 },
+            { "type": "motion", "id": "head_turn", "direction": -1, "vary_direction": true, "intensity": 0.42, "duration": 0.62 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.16,
+          "duration_max": 0.21,
+          "actions": [
+            { "type": "attention", "id": "away", "speed": 0.70 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.40,
+          "duration_max": 0.48,
+          "actions": [
+            { "type": "attention", "id": "target", "speed": 2.35 },
+            { "type": "motion", "id": "head_turn", "direction": 1, "vary_direction": true, "intensity": 0.78, "duration": 0.43 },
+            { "type": "expression", "id": "curious", "value": 0.58 },
+            { "type": "expression", "id": "confused", "value": 0.48 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.62,
+          "duration_max": 0.78,
+          "actions": [
+            { "type": "motion", "id": "lean", "direction": 1, "vary_direction": true, "intensity": 0.42, "duration": 0.72 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.62,
+          "duration_max": 0.74,
+          "actions": [
+            { "type": "expression", "id": "curious", "value": 0.0 },
+            { "type": "expression", "id": "confused", "value": 0.0 },
+            { "type": "attention", "id": "target", "speed": 1.0 },
+            { "type": "motion", "id": "settle", "duration": 0.58 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "stretch": {
+      "display_name": "Stretch",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.90,
+      "duration_scale_max": 1.10,
+      "intensity_min": 0.76,
+      "intensity_max": 0.92,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.30,
+          "duration_max": 0.38,
+          "actions": [
+            { "type": "expression", "id": "relaxed", "value": 0.42 },
+            { "type": "motion", "id": "squash", "intensity": 0.45, "duration": 0.52 },
+            { "type": "arm", "id": "armTuck", "role": "both", "intensity": 0.38, "duration": 0.28, "easing": "ease_in_out" },
+            { "type": "secondary", "id": "droop" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.22,
+          "duration_max": 0.28,
+          "actions": [
+            { "type": "arm", "id": "armSpread", "role": "both", "intensity": 0.62, "duration": 0.34, "easing": "ease_out", "overshoot": 0.02 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.82,
+          "duration_max": 1.02,
+          "actions": [
+            { "type": "expression", "id": "stretching", "value": 0.82 },
+            { "type": "motion", "id": "stretch", "intensity": 0.88, "duration": 1.08 },
+            { "type": "arm", "id": "armReach", "role": "both", "intensity": 1.0, "duration": 0.62, "easing": "overshoot", "overshoot": 0.04 },
+            { "type": "secondary", "id": "perk" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.34,
+          "duration_max": 0.46,
+          "actions": [
+            { "type": "expression", "id": "stretching", "value": 0.62 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.64,
+          "duration_max": 0.76,
+          "actions": [
+            { "type": "expression", "id": "stretching", "value": 0.0 },
+            { "type": "expression", "id": "relaxed", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.60 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.74, "easing": "damped_spring", "overshoot": 0.04 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "yawn": {
+      "display_name": "Yawn",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.10,
+      "intensity_min": 0.82,
+      "intensity_max": 0.96,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.58,
+          "duration_max": 0.72,
+          "actions": [
+            { "type": "expression", "id": "sleepy", "value": 0.62 },
+            { "type": "arm", "id": "armLift", "role": "both", "intensity": 0.38, "duration": 0.68, "easing": "ease_in_out" },
+            { "type": "secondary", "id": "droop" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.88,
+          "duration_max": 1.06,
+          "actions": [
+            { "type": "expression", "id": "yawning", "value": 0.92 },
+            { "type": "motion", "id": "stretch", "intensity": 0.70, "duration": 1.16 },
+            { "type": "arm", "id": "armReach", "role": "both", "intensity": 0.90, "duration": 0.96, "easing": "ease_in_out", "overshoot": 0.015 },
+            { "type": "secondary", "id": "perk" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.44,
+          "duration_max": 0.58,
+          "actions": [
+            { "type": "expression", "id": "yawning", "value": 0.72 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.82,
+          "duration_max": 0.96,
+          "actions": [
+            { "type": "expression", "id": "yawning", "value": 0.0 },
+            { "type": "expression", "id": "sleepy", "value": 0.0 },
+            { "type": "blink", "id": "slow" },
+            { "type": "motion", "id": "settle", "duration": 0.76 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.92, "easing": "damped_spring", "overshoot": 0.015 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "startled": {
+      "display_name": "Startled",
+      "priority": "reaction",
+      "interruptibility": "protected",
+      "protected_duration": 0.24,
+      "target_required": false,
+      "duration_scale_min": 0.96,
+      "duration_scale_max": 1.04,
+      "intensity_min": 0.90,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.18,
+          "duration_max": 0.22,
+          "actions": [
+            { "type": "expression", "id": "startled", "value": 1.0 },
+            { "type": "motion", "id": "recoil", "direction": 1, "vary_direction": true, "intensity": 1.0, "duration": 0.72 },
+            { "type": "arm", "id": "armReach", "role": "both", "intensity": 0.92, "duration": 0.13, "easing": "overshoot", "overshoot": 0.07 },
+            { "type": "secondary", "id": "bounce" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.16,
+          "duration_max": 0.20,
+          "actions": [
+            { "type": "expression", "id": "startled", "value": 0.88 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.74,
+          "duration_max": 0.84,
+          "actions": [
+            { "type": "expression", "id": "startled", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.66 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.56, "easing": "damped_spring", "overshoot": 0.045 },
+            { "type": "secondary", "id": "reset" },
+            { "type": "attention", "id": "release", "speed": 1.0 }
+          ]
+        }
+      ]
+    },
+    "amused": {
+      "display_name": "Amused",
+      "priority": "normal",
+      "interruptibility": "fully",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.08,
+      "intensity_min": 0.72,
+      "intensity_max": 0.88,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.34,
+          "duration_max": 0.42,
+          "actions": [
+            { "type": "expression", "id": "amused", "value": 0.72 },
+            { "type": "motion", "id": "bounce", "intensity": 0.32, "duration": 0.66 },
+            { "type": "arm", "id": "armTuck", "role": "both", "intensity": 0.18, "duration": 0.28, "easing": "ease_out" },
+            { "type": "secondary", "id": "bounce" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.38,
+          "duration_max": 0.52,
+          "actions": [
+            { "type": "motion", "id": "bounce", "intensity": 0.18, "duration": 0.54, "chance": 0.55 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.56,
+          "duration_max": 0.68,
+          "actions": [
+            { "type": "expression", "id": "amused", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.52 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.56, "easing": "damped_spring" },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "happy_bounce": {
+      "display_name": "Happy Bounce",
+      "priority": "normal",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.94,
+      "duration_scale_max": 1.06,
+      "intensity_min": 0.82,
+      "intensity_max": 0.96,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.18,
+          "duration_max": 0.24,
+          "actions": [
+            { "type": "expression", "id": "happy", "value": 0.72 },
+            { "type": "expression", "id": "excited", "value": 0.46 },
+            { "type": "motion", "id": "squash", "intensity": 0.54, "duration": 0.42 },
+            { "type": "arm", "id": "armSpread", "role": "both", "intensity": 0.62, "duration": 0.22, "easing": "ease_out", "overshoot": 0.025 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.78,
+          "duration_max": 0.90,
+          "actions": [
+            { "type": "motion", "id": "bounce", "intensity": 0.76, "duration": 0.94 },
+            { "type": "arm", "id": "armLift", "role": "both", "intensity": 0.84, "duration": 0.38, "easing": "ease_out", "overshoot": 0.035 },
+            { "type": "secondary", "id": "bounce" }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.64,
+          "duration_max": 0.76,
+          "actions": [
+            { "type": "expression", "id": "happy", "value": 0.0 },
+            { "type": "expression", "id": "excited", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.58 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.72, "easing": "damped_spring", "overshoot": 0.035 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "microsleep": {
+      "display_name": "Microsleep",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.96,
+      "duration_scale_max": 1.06,
+      "intensity_min": 0.92,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.78,
+          "duration_max": 0.92,
+          "actions": [
+            { "type": "expression", "id": "sleepy", "value": 0.72 },
+            { "type": "blink", "id": "slow" },
+            { "type": "arm", "id": "armTuck", "role": "both", "intensity": 0.16, "duration": 0.76, "easing": "ease_in_out" },
+            { "type": "secondary", "id": "droop" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.86,
+          "duration_max": 1.02,
+          "actions": [
+            { "type": "expression", "id": "dozing", "value": 0.88 },
+            { "type": "motion", "id": "head_bob", "direction": 1, "intensity": 0.52, "duration": 1.28 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.46,
+          "duration_max": 0.58,
+          "actions": [
+            { "type": "expression", "id": "dozing", "value": 1.0 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.28,
+          "duration_max": 0.34,
+          "actions": [
+            { "type": "motion", "id": "head_bob", "direction": 1, "intensity": 0.34, "duration": 0.54 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.24,
+          "duration_max": 0.30,
+          "actions": [
+            { "type": "expression", "id": "dozing", "value": 0.0 },
+            { "type": "expression", "id": "sleepy", "value": 0.0 },
+            { "type": "expression", "id": "curious", "value": 0.24 },
+            { "type": "motion", "id": "head_bob", "direction": -1, "intensity": 0.62, "duration": 0.42 },
+            { "type": "arm", "id": "armLift", "role": "right_arm", "intensity": 0.13, "duration": 0.10, "easing": "overshoot", "overshoot": 0.05 },
+            { "type": "attention", "id": "direction", "x": -0.42, "y": -0.05, "speed": 2.0 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.24,
+          "duration_max": 0.30,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.38, "y": -0.03, "speed": 2.0 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.54,
+          "duration_max": 0.66,
+          "actions": [
+            { "type": "expression", "id": "curious", "value": 0.0 },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "motion", "id": "settle", "duration": 0.48 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.58, "easing": "damped_spring", "overshoot": 0.02 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "invisible_dot": {
+      "display_name": "Invisible Dot",
+      "priority": "normal",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.90,
+      "duration_scale_max": 1.10,
+      "intensity_min": 0.82,
+      "intensity_max": 1.0,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.28,
+          "duration_max": 0.38,
+          "actions": [
+            { "type": "internal_target", "id": "create", "source": "imaginary", "x": 0.64, "y": -0.20, "vary_direction": true },
+            { "type": "attention", "id": "target", "speed": 0.86 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.62,
+          "duration_max": 0.82,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 0.22, "y": -0.34, "duration": 0.72, "speed": 0.90, "easing": "ease_in_out", "vary_direction": true },
+            { "type": "expression", "id": "curious_attention", "value": 0.28 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.42,
+          "duration_max": 0.58,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": -0.38, "y": -0.06, "duration": 0.48, "speed": 1.25, "easing": "ease_out", "vary_direction": true },
+            { "type": "expression", "id": "curious_attention", "value": 0.52 },
+            { "type": "secondary", "id": "perk" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.54,
+          "duration_max": 0.68,
+          "actions": [
+            { "type": "arm", "id": "armReach", "role": "target_side", "target_relative": true, "intensity": 0.72, "duration": 0.52, "easing": "ease_out", "overshoot": 0.025 },
+            { "type": "motion", "id": "lean", "direction": -1, "vary_direction": true, "intensity": 0.24, "duration": 0.62 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.46,
+          "duration_max": 0.60,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 0.74, "y": 0.20, "duration": 0.40, "speed": 1.55, "easing": "ease_out", "vary_direction": true },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.50, "easing": "damped_spring", "overshoot": 0.02 },
+            { "type": "expression", "id": "curious_attention", "value": 0.68 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.52,
+          "duration_max": 0.70,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 0.16, "y": -0.12, "duration": 0.58, "speed": 0.94, "easing": "ease_in_out", "vary_direction": true },
+            { "type": "motion", "id": "head_tilt", "direction": 1, "vary_direction": true, "intensity": 0.28, "duration": 0.55 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.48,
+          "duration_max": 0.62,
+          "actions": [
+            { "type": "arm", "id": "armReach", "role": "target_side", "target_relative": true, "intensity": 0.64, "duration": 0.46, "easing": "ease_out", "overshoot": 0.02, "chance": 0.52, "chance_group": "second_attempt" },
+            { "type": "internal_target", "id": "move", "x": -0.52, "y": -0.28, "duration": 0.42, "speed": 1.30, "easing": "ease_out", "vary_direction": true, "chance": 0.52, "chance_group": "second_attempt" },
+            { "type": "blink", "id": "normal", "chance": 0.35 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.70,
+          "duration_max": 0.88,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 1.62, "y": -0.54, "duration": 0.68, "speed": 1.45, "easing": "ease_out", "vary_direction": true },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.66, "easing": "damped_spring", "overshoot": 0.018 },
+            { "type": "expression", "id": "curious_attention", "value": 0.40 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.48,
+          "duration_max": 0.66,
+          "actions": [
+            { "type": "expression", "id": "amused", "value": 0.34, "chance": 0.42 },
+            { "type": "expression", "id": "confused", "value": 0.30, "chance": 0.28 },
+            { "type": "motion", "id": "head_tilt", "direction": -1, "vary_direction": true, "intensity": 0.22, "duration": 0.52 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.70,
+          "duration_max": 0.86,
+          "actions": [
+            { "type": "internal_target", "id": "release" },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "expression", "id": "amused", "value": 0.0 },
+            { "type": "expression", "id": "confused", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.68 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.72, "easing": "damped_spring", "overshoot": 0.02 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "tiny_dance": {
+      "display_name": "Tiny Dance",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.08,
+      "intensity_min": 0.72,
+      "intensity_max": 0.90,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.28,
+          "duration_max": 0.36,
+          "actions": [
+            { "type": "motion", "id": "head_bob", "direction": 1, "intensity": 0.25, "duration": 0.40 },
+            { "type": "expression", "id": "amused", "value": 0.24 },
+            { "type": "secondary", "id": "bounce" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.48,
+          "duration_max": 0.58,
+          "actions": [
+            { "type": "motion", "id": "lean", "direction": -1, "vary_direction": true, "intensity": 0.28, "duration": 0.50 },
+            { "type": "arm", "id": "armSpread", "role": "left_arm", "intensity": 0.16, "duration": 0.34, "easing": "ease_out" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.46,
+          "duration_max": 0.56,
+          "actions": [
+            { "type": "motion", "id": "lean", "direction": 1, "vary_direction": true, "intensity": 0.30, "duration": 0.48 },
+            { "type": "motion", "id": "head_bob", "direction": -1, "intensity": 0.30, "duration": 0.46 },
+            { "type": "arm", "id": "armSpread", "role": "right_arm", "intensity": 0.18, "duration": 0.34, "easing": "ease_out" },
+            { "type": "secondary", "id": "bounce" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.46,
+          "duration_max": 0.56,
+          "actions": [
+            { "type": "motion", "id": "lean", "direction": -1, "vary_direction": true, "intensity": 0.24, "duration": 0.46 },
+            { "type": "motion", "id": "head_bob", "direction": 1, "intensity": 0.24, "duration": 0.44 },
+            { "type": "arm", "id": "armTuck", "role": "both", "intensity": 0.12, "duration": 0.34 },
+            { "type": "secondary", "id": "bounce", "chance": 0.70 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.24,
+          "duration_max": 0.32,
+          "actions": [
+            { "type": "motion", "id": "head_bob", "direction": -1, "intensity": 0.18, "duration": 0.30 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.58,
+          "duration_max": 0.72,
+          "actions": [
+            { "type": "expression", "id": "amused", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.56 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.60, "easing": "damped_spring", "overshoot": 0.015 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "inspect_own_hand": {
+      "display_name": "Inspect Own Hand",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.10,
+      "intensity_min": 0.80,
+      "intensity_max": 0.96,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.30,
+          "duration_max": 0.38,
+          "actions": [
+            { "type": "internal_target", "id": "attach", "role": "target_side", "x": 0.0, "y": -18.0 },
+            { "type": "attention", "id": "target", "speed": 0.90 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.64,
+          "duration_max": 0.78,
+          "actions": [
+            { "type": "arm", "id": "armLift", "role": "target_side", "target_relative": true, "intensity": 0.62, "duration": 0.66, "easing": "ease_in_out" },
+            { "type": "expression", "id": "curious_attention", "value": 0.52 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.72,
+          "duration_max": 0.92,
+          "actions": [
+            { "type": "motion", "id": "head_tilt", "direction": 1, "vary_direction": true, "intensity": 0.30, "duration": 0.70 },
+            { "type": "attention", "id": "target", "speed": 0.72 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.56,
+          "duration_max": 0.72,
+          "actions": [
+            { "type": "arm", "id": "armReach", "role": "target_side", "target_relative": true, "intensity": 0.52, "duration": 0.54, "easing": "ease_in_out" },
+            { "type": "blink", "id": "normal", "chance": 0.55 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.78,
+          "duration_max": 0.94,
+          "actions": [
+            { "type": "internal_target", "id": "release" },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.72 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.82, "easing": "damped_spring", "overshoot": 0.02 }
+          ]
+        }
+      ]
+    },
+    "play_with_antenna": {
+      "display_name": "Play With Antenna",
+      "priority": "ambient",
+      "interruptibility": "soft",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.08,
+      "intensity_min": 0.76,
+      "intensity_max": 0.92,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.36,
+          "duration_max": 0.46,
+          "actions": [
+            { "type": "internal_target", "id": "attach", "role": "secondary_expression_side", "x": 0.0, "y": -32.0 },
+            { "type": "attention", "id": "target", "speed": 0.84 },
+            { "type": "expression", "id": "curious_attention", "value": 0.34 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.54,
+          "duration_max": 0.68,
+          "actions": [
+            { "type": "secondary", "id": "bounce" },
+            { "type": "motion", "id": "head_tilt", "direction": 1, "vary_direction": true, "intensity": 0.20, "duration": 0.56 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.72,
+          "duration_max": 0.88,
+          "actions": [
+            { "type": "arm", "id": "armReach", "role": "target_side", "target_relative": true, "intensity": 0.58, "duration": 0.70, "easing": "ease_out", "overshoot": 0.02 },
+            { "type": "expression", "id": "amused", "value": 0.28 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.54,
+          "duration_max": 0.68,
+          "actions": [
+            { "type": "secondary", "id": "bounce" },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.58, "easing": "damped_spring", "overshoot": 0.025 },
+            { "type": "expression", "id": "confused", "value": 0.24, "chance": 0.45 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.70,
+          "duration_max": 0.84,
+          "actions": [
+            { "type": "internal_target", "id": "release" },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "expression", "id": "amused", "value": 0.0 },
+            { "type": "expression", "id": "confused", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.64 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
+    "watch_offscreen": {
+      "display_name": "Watch Something Off-Screen",
+      "priority": "ambient",
+      "interruptibility": "fully",
+      "target_required": false,
+      "duration_scale_min": 0.90,
+      "duration_scale_max": 1.12,
+      "intensity_min": 0.76,
+      "intensity_max": 0.92,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.44,
+          "duration_max": 0.58,
+          "actions": [
+            { "type": "internal_target", "id": "create", "source": "offscreen", "x": 1.36, "y": -0.10, "vary_direction": true },
+            { "type": "attention", "id": "target", "speed": 0.72 },
+            { "type": "expression", "id": "focused", "value": 0.24 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 1.20,
+          "duration_max": 1.65,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 1.42, "y": -0.16, "duration": 1.32, "speed": 0.55, "easing": "ease_in_out", "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.82,
+          "duration_max": 1.10,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 1.34, "y": -0.06, "duration": 0.92, "speed": 0.62, "easing": "ease_in_out", "vary_direction": true },
+            { "type": "motion", "id": "head_tilt", "direction": 1, "vary_direction": true, "intensity": 0.16, "duration": 0.82, "chance": 0.48 }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.72,
+          "duration_max": 0.94,
+          "actions": [
+            { "type": "internal_target", "id": "move", "x": 1.48, "y": -0.12, "duration": 0.78, "speed": 0.68, "easing": "ease_out", "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.66,
+          "duration_max": 0.82,
+          "actions": [
+            { "type": "internal_target", "id": "release" },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "expression", "id": "focused", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.62 }
+          ]
+        }
+      ]
+    },
+    "quiet_daydream": {
+      "display_name": "Quiet Daydream",
+      "priority": "ambient",
+      "interruptibility": "fully",
+      "target_required": false,
+      "duration_scale_min": 0.92,
+      "duration_scale_max": 1.12,
+      "intensity_min": 0.72,
+      "intensity_max": 0.90,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.72,
+          "duration_max": 0.92,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.14, "y": 0.04, "speed": 0.48, "vary_direction": true },
+            { "type": "expression", "id": "relaxed", "value": 0.38 },
+            { "type": "secondary", "id": "droop" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 1.35,
+          "duration_max": 1.80,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.20, "y": 0.07, "speed": 0.38, "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.76,
+          "duration_max": 0.96,
+          "actions": [
+            { "type": "blink", "id": "slow" },
+            { "type": "attention", "id": "direction", "x": 0.12, "y": 0.05, "speed": 0.34, "vary_direction": true }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.62,
+          "duration_max": 0.82,
+          "actions": [
+            { "type": "expression", "id": "relaxed", "value": 0.30 }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.76,
+          "duration_max": 0.94,
+          "actions": [
+            { "type": "attention", "id": "release", "speed": 0.72 },
+            { "type": "expression", "id": "relaxed", "value": 0.0 },
+            { "type": "motion", "id": "settle", "duration": 0.72 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    }
+  }
+}

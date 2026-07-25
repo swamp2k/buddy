@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "decision_interval_min": 0.65,
+  "decision_interval_max": 1.75,
+  "history_size": 10,
+  "family_penalty_duration": 90.0,
+  "repetition_penalty": 1.40,
+  "family_penalty": 0.42,
+  "interruption_cost": 1.20,
+  "random_tie_range": 0.045,
+  "initial_state": {
+    "energy": 0.68,
+    "curiosity": 0.70,
+    "contentment": 0.74,
+    "excitement": 0.18,
+    "sleepiness": 0.25,
+    "focus": 0.46,
+    "playfulness": 0.56,
+    "social_interest": 0.44,
+    "stimulation": 0.38,
+    "engagement": 0.12,
+    "restlessness": 0.28,
+    "play_satisfaction": 0.20,
+    "exploration_satisfaction": 0.18,
+    "rest_satisfaction": 0.22
+  },
+  "state_rates_per_minute": {
+    "sleepiness": 0.007,
+    "restlessness": 0.012,
+    "stimulation": -0.010,
+    "excitement": -0.014,
+    "play_satisfaction": -0.035,
+    "exploration_satisfaction": -0.040,
+    "rest_satisfaction": -0.030
+  },
+  "densities": {
+    "very_calm": {
+      "threshold": 1.18,
+      "decision_interval_multiplier": 1.35,
+      "desire_modifier": -0.14
+    },
+    "calm": {
+      "threshold": 0.90,
+      "decision_interval_multiplier": 1.10,
+      "desire_modifier": -0.04
+    },
+    "normal": {
+      "threshold": 0.72,
+      "decision_interval_multiplier": 1.0,
+      "desire_modifier": 0.03
+    },
+    "active": {
+      "threshold": 0.55,
+      "decision_interval_multiplier": 0.82,
+      "desire_modifier": 0.12
+    }
+  },
+  "contexts": {
+    "ambient": {
+      "threshold_modifier": 0.0,
+      "decision_interval_multiplier": 1.0,
+      "state_rates_per_minute": {},
+      "family_modifiers": { "self_entertainment": 0.0 },
+      "behaviour_modifiers": {}
+    },
+    "focused_environment": {
+      "threshold_modifier": 0.30,
+      "decision_interval_multiplier": 1.25,
+      "state_rates_per_minute": { "focus": 0.012, "excitement": -0.010 },
+      "family_modifiers": { "idle": 0.08, "positive": -0.45, "reaction": -0.20, "self_entertainment": -0.34 },
+      "behaviour_modifiers": {
+        "happy_bounce": -0.65,
+        "stretch": -0.20,
+        "quiet_daydream": 0.30,
+        "watch_offscreen": 0.22,
+        "tiny_dance": -0.72,
+        "invisible_dot": -0.86,
+        "play_with_antenna": -0.62
+      }
+    },
+    "active_gameplay": {
+      "threshold_modifier": 0.62,
+      "decision_interval_multiplier": 1.40,
+      "state_rates_per_minute": { "focus": 0.020, "excitement": 0.008 },
+      "family_modifiers": {
+        "idle": 0.16,
+        "attention": 0.05,
+        "rest": -0.70,
+        "positive": -0.65,
+        "reaction": 0.10,
+        "self_entertainment": -1.75
+      },
+      "behaviour_modifiers": {
+        "look_around": 0.14,
+        "stretch": -0.85,
+        "happy_bounce": -1.10,
+        "microsleep": -1.00,
+        "quiet_daydream": 1.02,
+        "watch_offscreen": 0.92,
+        "tiny_dance": -1.20,
+        "invisible_dot": -1.35,
+        "inspect_own_hand": -0.85,
+        "play_with_antenna": -1.25
+      }
+    },
+    "media_watching": {
+      "threshold_modifier": 0.12,
+      "decision_interval_multiplier": 1.12,
+      "state_rates_per_minute": { "focus": 0.015, "stimulation": 0.004 },
+      "family_modifiers": { "attention": 0.32, "exploration": 0.24, "positive": -0.42, "self_entertainment": -0.76 },
+      "behaviour_modifiers": {
+        "inspect": 0.20,
+        "happy_bounce": -0.62,
+        "watch_offscreen": 1.18,
+        "quiet_daydream": 0.32,
+        "tiny_dance": -0.85,
+        "invisible_dot": -0.92,
+        "inspect_own_hand": -0.58,
+        "play_with_antenna": -0.82
+      }
+    },
+    "sleep_night": {
+      "threshold_modifier": 0.04,
+      "decision_interval_multiplier": 1.18,
+      "state_rates_per_minute": { "sleepiness": 0.038, "energy": -0.016, "excitement": -0.020 },
+      "family_modifiers": { "rest": 0.62, "idle": 0.08, "positive": -0.90, "reaction": -0.22, "self_entertainment": -0.52 },
+      "behaviour_modifiers": {
+        "happy_bounce": -1.20,
+        "amused": -0.55,
+        "stretch": -0.18,
+        "quiet_daydream": 1.04,
+        "watch_offscreen": 0.18,
+        "tiny_dance": -1.10,
+        "invisible_dot": -1.18,
+        "inspect_own_hand": -0.62,
+        "play_with_antenna": -1.08
+      }
+    }
+  },
+  "candidates": {
+    "look_around": {
+      "display_name": "Look Around",
+      "behaviour": "look_around",
+      "family": "idle",
+      "base_desire": 0.46,
+      "cooldown_min": 14.0,
+      "cooldown_max": 30.0,
+      "nominal_duration": 1.65,
+      "requires_target": false,
+      "state_influences": { "curiosity": 0.20, "restlessness": 0.34, "stimulation": -0.08 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "restlessness": -0.006, "stimulation": 0.025 }
+    },
+    "notice": {
+      "display_name": "Notice",
+      "behaviour": "notice",
+      "family": "attention",
+      "base_desire": 0.18,
+      "cooldown_min": 24.0,
+      "cooldown_max": 46.0,
+      "nominal_duration": 1.05,
+      "requires_target": true,
+      "state_influences": { "curiosity": 0.25, "focus": 0.10 },
+      "target_novelty_influence": 1.45,
+      "target_movement_influence": 0.20,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "stimulation": 0.035 }
+    },
+    "inspect": {
+      "display_name": "Inspect",
+      "behaviour": "inspect",
+      "family": "exploration",
+      "base_desire": 0.18,
+      "cooldown_min": 55.0,
+      "cooldown_max": 105.0,
+      "nominal_duration": 3.55,
+      "requires_target": true,
+      "state_influences": { "curiosity": 0.50, "focus": 0.14, "restlessness": 0.08 },
+      "target_novelty_influence": 0.94,
+      "target_movement_influence": 0.22,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "curiosity": -0.04, "restlessness": -0.08, "stimulation": 0.05 }
+    },
+    "double_take": {
+      "display_name": "Double Take",
+      "behaviour": "double_take",
+      "family": "attention",
+      "base_desire": 0.02,
+      "cooldown_min": 130.0,
+      "cooldown_max": 240.0,
+      "nominal_duration": 2.80,
+      "requires_target": true,
+      "state_influences": { "curiosity": 0.32, "excitement": 0.18 },
+      "target_novelty_influence": 0.28,
+      "target_movement_influence": 1.75,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "excitement": -0.04, "stimulation": 0.06 }
+    },
+    "stretch": {
+      "display_name": "Stretch",
+      "behaviour": "stretch",
+      "family": "rest",
+      "base_desire": 0.42,
+      "cooldown_min": 82.0,
+      "cooldown_max": 145.0,
+      "nominal_duration": 2.65,
+      "requires_target": false,
+      "state_influences": { "restlessness": 0.60, "energy": 0.10 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "restlessness": -0.24, "energy": -0.035, "contentment": 0.04 }
+    },
+    "yawn": {
+      "display_name": "Yawn",
+      "behaviour": "yawn",
+      "family": "rest",
+      "base_desire": 0.06,
+      "cooldown_min": 115.0,
+      "cooldown_max": 210.0,
+      "nominal_duration": 3.05,
+      "requires_target": false,
+      "state_influences": { "sleepiness": 0.92, "energy": -0.16 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "sleepiness": -0.055, "restlessness": -0.035 }
+    },
+    "microsleep": {
+      "display_name": "Microsleep",
+      "behaviour": "microsleep",
+      "family": "rest",
+      "base_desire": -0.16,
+      "cooldown_min": 260.0,
+      "cooldown_max": 430.0,
+      "nominal_duration": 3.80,
+      "requires_target": false,
+      "state_influences": { "sleepiness": 1.12, "energy": -0.26, "focus": -0.10 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": { "sleepiness": -0.38, "energy": 0.22, "restlessness": -0.10, "contentment": 0.05 }
+    },
+    "amused": {
+      "display_name": "Amused",
+      "behaviour": "amused",
+      "family": "positive",
+      "base_desire": 0.10,
+      "cooldown_min": 95.0,
+      "cooldown_max": 180.0,
+      "nominal_duration": 1.45,
+      "requires_target": false,
+      "state_influences": { "playfulness": 0.34, "contentment": 0.14, "excitement": 0.10 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.88,
+      "state_effects": { "playfulness": -0.05, "contentment": 0.045, "excitement": -0.035 }
+    },
+    "happy_bounce": {
+      "display_name": "Happy Bounce",
+      "behaviour": "happy_bounce",
+      "family": "positive",
+      "base_desire": -0.16,
+      "cooldown_min": 230.0,
+      "cooldown_max": 390.0,
+      "nominal_duration": 1.75,
+      "requires_target": false,
+      "state_influences": { "playfulness": 0.48, "excitement": 0.48, "energy": 0.12 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 1.32,
+      "state_effects": { "playfulness": -0.10, "excitement": -0.12, "energy": -0.06, "contentment": 0.07 }
+    },
+    "quiet_daydream": {
+      "display_name": "Quiet Daydream",
+      "behaviour": "quiet_daydream",
+      "family": "self_entertainment",
+      "base_desire": 0.48,
+      "cooldown_min": 115.0,
+      "cooldown_max": 210.0,
+      "nominal_duration": 4.65,
+      "requires_target": false,
+      "state_influences": {
+        "restlessness": 0.34,
+        "playfulness": 0.12,
+        "contentment": 0.10,
+        "stimulation": -0.16,
+        "focus": -0.10
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": {
+        "restlessness": -0.08,
+        "contentment": 0.035,
+        "rest_satisfaction": 0.04
+      }
+    },
+    "watch_offscreen": {
+      "display_name": "Watch Off-Screen",
+      "behaviour": "watch_offscreen",
+      "family": "self_entertainment",
+      "base_desire": 0.52,
+      "cooldown_min": 150.0,
+      "cooldown_max": 270.0,
+      "nominal_duration": 4.75,
+      "requires_target": false,
+      "state_influences": {
+        "curiosity": 0.28,
+        "restlessness": 0.18,
+        "playfulness": 0.08,
+        "stimulation": -0.18,
+        "focus": -0.06
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": {
+        "restlessness": -0.045,
+        "exploration_satisfaction": 0.08
+      }
+    },
+    "inspect_own_hand": {
+      "display_name": "Inspect Own Hand",
+      "behaviour": "inspect_own_hand",
+      "family": "self_entertainment",
+      "base_desire": 0.65,
+      "cooldown_min": 210.0,
+      "cooldown_max": 360.0,
+      "nominal_duration": 3.75,
+      "requires_target": false,
+      "state_influences": {
+        "curiosity": 0.40,
+        "restlessness": 0.22,
+        "playfulness": 0.16,
+        "stimulation": -0.22,
+        "focus": -0.20
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": {
+        "curiosity": -0.035,
+        "restlessness": -0.055,
+        "exploration_satisfaction": 0.10
+      }
+    },
+    "tiny_dance": {
+      "display_name": "Tiny Dance",
+      "behaviour": "tiny_dance",
+      "family": "self_entertainment",
+      "base_desire": 0.78,
+      "cooldown_min": 300.0,
+      "cooldown_max": 540.0,
+      "nominal_duration": 3.15,
+      "requires_target": false,
+      "state_influences": {
+        "playfulness": 0.48,
+        "restlessness": 0.34,
+        "energy": 0.18,
+        "stimulation": -0.28,
+        "focus": -0.28,
+        "sleepiness": -0.32
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.08,
+      "state_effects": {
+        "play_satisfaction": 0.12,
+        "restlessness": -0.08,
+        "energy": -0.035,
+        "excitement": 0.035
+      }
+    },
+    "invisible_dot": {
+      "display_name": "Invisible Dot",
+      "behaviour": "invisible_dot",
+      "family": "self_entertainment",
+      "base_desire": 0.46,
+      "cooldown_min": 720.0,
+      "cooldown_max": 1200.0,
+      "nominal_duration": 6.90,
+      "requires_target": false,
+      "state_influences": {
+        "curiosity": 0.48,
+        "playfulness": 0.44,
+        "restlessness": 0.38,
+        "energy": 0.14,
+        "stimulation": -0.30,
+        "focus": -0.30,
+        "sleepiness": -0.24
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": {
+        "restlessness": -0.16,
+        "play_satisfaction": 0.14,
+        "exploration_satisfaction": 0.12,
+        "curiosity": -0.025
+      }
+    },
+    "play_with_antenna": {
+      "display_name": "Play With Antenna",
+      "behaviour": "play_with_antenna",
+      "family": "self_entertainment",
+      "base_desire": 0.55,
+      "cooldown_min": 480.0,
+      "cooldown_max": 840.0,
+      "nominal_duration": 3.65,
+      "requires_target": false,
+      "state_influences": {
+        "curiosity": 0.42,
+        "playfulness": 0.48,
+        "restlessness": 0.28,
+        "energy": 0.10,
+        "stimulation": -0.26,
+        "focus": -0.24,
+        "sleepiness": -0.26
+      },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 0.0,
+      "positive_event_influence": 0.0,
+      "state_effects": {
+        "restlessness": -0.075,
+        "play_satisfaction": 0.10,
+        "exploration_satisfaction": 0.07
+      }
+    },
+    "startled": {
+      "display_name": "Startled",
+      "behaviour": "startled",
+      "family": "reaction",
+      "base_desire": -1.0,
+      "cooldown_min": 38.0,
+      "cooldown_max": 65.0,
+      "nominal_duration": 1.20,
+      "requires_target": false,
+      "requires_sudden_event": true,
+      "state_influences": { "excitement": 0.12 },
+      "target_novelty_influence": 0.0,
+      "target_movement_influence": 0.0,
+      "sudden_event_influence": 4.8,
+      "positive_event_influence": 0.0,
+      "state_effects": { "excitement": -0.22, "stimulation": -0.08 }
+    }
+  },
+  "environment_simulation": {
+    "target_interval_min": 48.0,
+    "target_interval_max": 118.0,
+    "target_duration_min": 9.0,
+    "target_duration_max": 24.0,
+    "target_move_interval_min": 4.5,
+    "target_move_interval_max": 10.5,
+    "sudden_event_interval_min": 210.0,
+    "sudden_event_interval_max": 480.0,
+    "positive_event_interval_min": 115.0,
+    "positive_event_interval_max": 260.0,
+    "stimulation_event_interval_min": 75.0,
+    "stimulation_event_interval_max": 175.0,
+    "horizontal_range": 280.0,
+    "vertical_range": 170.0
+  }
+}

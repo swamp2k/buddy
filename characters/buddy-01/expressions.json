@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "base_channels": {
+    "eye_openness": 1.0,
+    "eye_widen": 0.0,
+    "eye_squint": 0.0,
+    "brow_left_y": 0.0,
+    "brow_right_y": 0.0,
+    "brow_left_rotation": 0.0,
+    "brow_right_rotation": 0.0,
+    "head_tilt": 0.0,
+    "head_position_y": 0.0,
+    "body_lean": 0.0,
+    "body_scale_x": 1.0,
+    "body_scale_y": 1.0,
+    "arm_left_rotation": 0.0,
+    "arm_right_rotation": 0.0,
+    "secondary_left_pose": 0.0,
+    "secondary_right_pose": 0.0,
+    "motion_speed_multiplier": 1.0,
+    "motion_amplitude_multiplier": 1.0
+  },
+  "channel_rules": {
+    "eye_openness": { "min": 0.0, "max": 1.15, "blend": "override" },
+    "eye_widen": { "min": 0.0, "max": 0.18, "blend": "additive" },
+    "eye_squint": { "min": 0.0, "max": 0.28, "blend": "additive" },
+    "brow_left_y": { "min": -18.0, "max": 14.0, "blend": "additive" },
+    "brow_right_y": { "min": -18.0, "max": 14.0, "blend": "additive" },
+    "brow_left_rotation": { "min": -18.0, "max": 18.0, "blend": "additive" },
+    "brow_right_rotation": { "min": -18.0, "max": 18.0, "blend": "additive" },
+    "head_tilt": { "min": -10.0, "max": 10.0, "blend": "additive" },
+    "head_position_y": { "min": -10.0, "max": 12.0, "blend": "additive" },
+    "body_lean": { "min": -6.0, "max": 6.0, "blend": "additive" },
+    "body_scale_x": { "min": 0.90, "max": 1.12, "blend": "additive" },
+    "body_scale_y": { "min": 0.90, "max": 1.12, "blend": "additive" },
+    "arm_left_rotation": { "min": -18.0, "max": 18.0, "blend": "additive" },
+    "arm_right_rotation": { "min": -18.0, "max": 18.0, "blend": "additive" },
+    "secondary_left_pose": { "min": -11.0, "max": 11.0, "blend": "additive" },
+    "secondary_right_pose": { "min": -11.0, "max": 11.0, "blend": "additive" },
+    "motion_speed_multiplier": { "min": 0.65, "max": 1.35, "blend": "additive" },
+    "motion_amplitude_multiplier": { "min": 0.50, "max": 1.45, "blend": "additive" }
+  },
+  "mouth_shapes": {
+    "neutral": "assets/mouth-neutral.svg",
+    "smile_small": "assets/mouth-smile-small.svg",
+    "smile_large": "assets/mouth-smile-large.svg",
+    "open_happy": "assets/mouth-open-happy.svg",
+    "surprise": "assets/mouth-surprise.svg",
+    "focus": "assets/mouth-focus.svg",
+    "uncertain": "assets/mouth-uncertain.svg",
+    "yawn": "assets/mouth-yawn.svg"
+  },
+  "expressions": {
+    "neutral": {
+      "display_name": "Neutral",
+      "enter_duration": 0.35,
+      "exit_duration": 0.45,
+      "priority": 10,
+      "channels": {},
+      "mouth_shape": "neutral"
+    },
+    "relaxed": {
+      "display_name": "Relaxed",
+      "enter_duration": 0.65,
+      "exit_duration": 0.70,
+      "priority": 10,
+      "channels": {
+        "eye_openness": 0.94,
+        "eye_squint": 0.03,
+        "body_scale_x": 1.02,
+        "body_scale_y": 0.97,
+        "secondary_left_pose": -2.5,
+        "secondary_right_pose": 2.5,
+        "motion_speed_multiplier": 0.82,
+        "motion_amplitude_multiplier": 0.72
+      },
+      "mouth_shape": "smile_small"
+    },
+    "curious": {
+      "display_name": "Curious",
+      "enter_duration": 0.38,
+      "exit_duration": 0.58,
+      "priority": 10,
+      "channels": {
+        "eye_widen": 0.10,
+        "brow_left_y": -6.5,
+        "brow_right_y": -6.5,
+        "head_tilt": 7.5,
+        "head_position_y": -2.0,
+        "body_lean": 1.8,
+        "body_scale_y": 1.02,
+        "secondary_left_pose": 6.5,
+        "secondary_right_pose": -6.3,
+        "motion_speed_multiplier": 1.08,
+        "motion_amplitude_multiplier": 1.08
+      },
+      "mouth_shape": "neutral"
+    },
+    "curious_attention": {
+      "display_name": "Curious Attention",
+      "enter_duration": 0.30,
+      "exit_duration": 0.52,
+      "priority": 20,
+      "channels": {
+        "eye_widen": 0.10,
+        "brow_left_y": -6.5,
+        "brow_right_y": -6.5,
+        "secondary_left_pose": 6.5,
+        "secondary_right_pose": -6.3,
+        "motion_speed_multiplier": 1.06,
+        "motion_amplitude_multiplier": 1.04
+      },
+      "mouth_shape": "neutral"
+    },
+    "focused": {
+      "display_name": "Focused",
+      "enter_duration": 0.36,
+      "exit_duration": 0.50,
+      "priority": 10,
+      "channels": {
+        "eye_openness": 0.91,
+        "eye_squint": 0.06,
+        "brow_left_y": 1.0,
+        "brow_right_y": 1.0,
+        "brow_left_rotation": 7.0,
+        "brow_right_rotation": -7.0,
+        "head_position_y": -1.0,
+        "secondary_left_pose": 5.5,
+        "secondary_right_pose": -5.3,
+        "motion_speed_multiplier": 0.90,
+        "motion_amplitude_multiplier": 0.56
+      },
+      "mouth_shape": "focus"
+    },
+    "sleepy": {
+      "display_name": "Sleepy",
+      "enter_duration": 0.62,
+      "exit_duration": 0.82,
+      "priority": 10,
+      "channels": {
+        "eye_openness": 0.55,
+        "brow_left_y": 4.0,
+        "brow_right_y": 4.0,
+        "head_tilt": -2.5,
+        "head_position_y": 7.0,
+        "body_scale_x": 1.05,
+        "body_scale_y": 0.93,
+        "secondary_left_pose": -9.0,
+        "secondary_right_pose": 9.2,
+        "motion_speed_multiplier": 0.68,
+        "motion_amplitude_multiplier": 0.56
+      },
+      "mouth_shape": "neutral"
+    },
+    "amused": {
+      "display_name": "Amused",
+      "enter_duration": 0.42,
+      "exit_duration": 0.58,
+      "priority": 10,
+      "channels": {
+        "eye_squint": 0.11,
+        "brow_left_y": -2.0,
+        "brow_right_y": -2.0,
+        "head_tilt": -2.0,
+        "body_scale_y": 1.025,
+        "secondary_left_pose": -1.0,
+        "secondary_right_pose": 1.0,
+        "motion_speed_multiplier": 1.06,
+        "motion_amplitude_multiplier": 1.12
+      },
+      "mouth_shape": "smile_small"
+    },
+    "happy": {
+      "display_name": "Happy",
+      "enter_duration": 0.40,
+      "exit_duration": 0.58,
+      "priority": 10,
+      "channels": {
+        "eye_squint": 0.035,
+        "brow_left_y": -4.0,
+        "brow_right_y": -4.0,
+        "head_position_y": -2.0,
+        "body_scale_x": 0.98,
+        "body_scale_y": 1.045,
+        "secondary_left_pose": 8.5,
+        "secondary_right_pose": -8.3,
+        "motion_speed_multiplier": 1.08,
+        "motion_amplitude_multiplier": 1.12
+      },
+      "mouth_shape": "smile_large"
+    },
+    "excited": {
+      "display_name": "Excited",
+      "enter_duration": 0.20,
+      "exit_duration": 0.55,
+      "priority": 10,
+      "channels": {
+        "eye_openness": 1.08,
+        "eye_widen": 0.09,
+        "brow_left_y": -12.0,
+        "brow_right_y": -12.0,
+        "head_position_y": -5.0,
+        "body_scale_x": 0.95,
+        "body_scale_y": 1.09,
+        "arm_left_rotation": -10.0,
+        "arm_right_rotation": 10.0,
+        "secondary_left_pose": 10.0,
+        "secondary_right_pose": -9.8,
+        "motion_speed_multiplier": 1.28,
+        "motion_amplitude_multiplier": 1.35
+      },
+      "mouth_shape": "open_happy"
+    },
+    "startled": {
+      "display_name": "Startled",
+      "enter_duration": 0.12,
+      "exit_duration": 0.68,
+      "priority": 100,
+      "channels": {
+        "eye_openness": 1.15,
+        "eye_widen": 0.12,
+        "brow_left_y": -16.0,
+        "brow_right_y": -16.0,
+        "head_position_y": 3.0,
+        "body_scale_x": 1.08,
+        "body_scale_y": 0.91,
+        "arm_left_rotation": -14.0,
+        "arm_right_rotation": 14.0,
+        "secondary_left_pose": 11.0,
+        "secondary_right_pose": -11.0,
+        "motion_speed_multiplier": 1.25,
+        "motion_amplitude_multiplier": 0.72
+      },
+      "mouth_shape": "surprise"
+    },
+    "confused": {
+      "display_name": "Confused",
+      "enter_duration": 0.48,
+      "exit_duration": 0.65,
+      "priority": 10,
+      "channels": {
+        "eye_openness": 0.91,
+        "eye_squint": 0.03,
+        "brow_left_y": -7.0,
+        "brow_right_y": 3.0,
+        "brow_left_rotation": -7.0,
+        "brow_right_rotation": -3.0,
+        "head_tilt": -7.5,
+        "body_lean": -1.5,
+        "secondary_left_pose": 7.5,
+        "secondary_right_pose": 5.0,
+        "motion_speed_multiplier": 0.80,
+        "motion_amplitude_multiplier": 0.70
+      },
+      "mouth_shape": "uncertain"
+    },
+    "playful": {
+      "display_name": "Playful",
+      "enter_duration": 0.30,
+      "exit_duration": 0.50,
+      "priority": 10,
+      "channels": {
+        "eye_widen": 0.06,
+        "brow_left_y": -5.0,
+        "brow_right_y": -1.0,
+        "brow_left_rotation": -4.0,
+        "brow_right_rotation": 3.0,
+        "head_tilt": -4.5,
+        "body_lean": -2.0,
+        "body_scale_x": 0.98,
+        "body_scale_y": 1.035,
+        "arm_left_rotation": -4.0,
+        "arm_right_rotation": 5.0,
+        "secondary_left_pose": 8.0,
+        "secondary_right_pose": 4.5,
+        "motion_speed_multiplier": 1.18,
+        "motion_amplitude_multiplier": 1.28
+      },
+      "mouth_shape": "smile_large"
+    },
+    "stretching": {
+      "display_name": "Stretching",
+      "enter_duration": 0.28,
+      "exit_duration": 0.52,
+      "priority": 40,
+      "channels": {
+        "eye_openness": 0.78,
+        "eye_squint": 0.04,
+        "head_position_y": -3.0,
+        "body_scale_x": 0.97,
+        "body_scale_y": 1.055,
+        "arm_left_rotation": -12.0,
+        "arm_right_rotation": 12.0,
+        "secondary_left_pose": 8.0,
+        "secondary_right_pose": -7.8,
+        "motion_speed_multiplier": 0.82,
+        "motion_amplitude_multiplier": 0.78
+      },
+      "mouth_shape": "smile_small"
+    },
+    "yawning": {
+      "display_name": "Yawning",
+      "enter_duration": 0.34,
+      "exit_duration": 0.58,
+      "priority": 45,
+      "channels": {
+        "eye_openness": 0.24,
+        "brow_left_y": 3.0,
+        "brow_right_y": 3.0,
+        "head_position_y": -2.5,
+        "body_scale_x": 0.96,
+        "body_scale_y": 1.06,
+        "arm_left_rotation": -10.0,
+        "arm_right_rotation": 10.0,
+        "secondary_left_pose": 5.5,
+        "secondary_right_pose": -5.3,
+        "motion_speed_multiplier": 0.72,
+        "motion_amplitude_multiplier": 0.62
+      },
+      "mouth_shape": "yawn"
+    },
+    "dozing": {
+      "display_name": "Dozing",
+      "enter_duration": 0.48,
+      "exit_duration": 0.16,
+      "priority": 45,
+      "channels": {
+        "eye_openness": 0.0,
+        "brow_left_y": 5.0,
+        "brow_right_y": 5.0,
+        "head_position_y": 10.0,
+        "head_tilt": -3.5,
+        "body_scale_x": 1.055,
+        "body_scale_y": 0.92,
+        "secondary_left_pose": -10.5,
+        "secondary_right_pose": 10.7,
+        "motion_speed_multiplier": 0.65,
+        "motion_amplitude_multiplier": 0.50
+      },
+      "mouth_shape": "neutral"
+    }
+  }
+}
