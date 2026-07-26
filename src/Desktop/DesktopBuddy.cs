@@ -52,7 +52,8 @@ public partial class DesktopBuddy : Control
         _tray = WindowsTrayService.TryCreate(this,
             action => _trayActions.Enqueue(() => HandleTray(action)), out var trayDiagnostic);
         GD.Print($"BUDDY_DESKTOP_TRAY status={( _tray is null ? "unavailable" : "available")} detail={trayDiagnostic}");
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale);
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        LogAutonomy();
         if (_tray is null)
         {
             GD.PushWarning("Windows notification-area support is unavailable in this launch context; use Esc to exit Desktop Mode.");
@@ -60,6 +61,10 @@ public partial class DesktopBuddy : Control
         if (arguments.Contains("--desktop-evidence-capture"))
         {
             CallDeferred(nameof(CaptureDesktopEvidence));
+        }
+        if (arguments.Contains("--desktop-tray-settings-test"))
+        {
+            CallDeferred(nameof(VerifyTraySettings));
         }
     }
 
@@ -116,7 +121,8 @@ public partial class DesktopBuddy : Control
         var renderedBounds = DesktopCharacterLayoutPolicy.MeasureRenderedBounds(_runtime.Rig);
         AssertNormalHeight(_settings.Scale, _layout.ExpectedRenderedHeight, renderedBounds.Size.Y);
         LogWindowDiagnostics("desktop_smoke", _layout.ExpectedRenderedHeight, renderedBounds);
-        GD.Print($"BUDDY_DESKTOP_MODE_SMOKE_OK character={_runtime.Package.Manifest.Id} scale={_settings.Scale} paused={_settings.Paused} settings={_settingsLoadState}");
+        GD.Print($"BUDDY_DESKTOP_MODE_SMOKE_OK character={_runtime.Package.Manifest.Id} scale={_settings.Scale} paused={_settings.Paused} " +
+            $"context={_runtime.Brain.Context} density={_runtime.Brain.Density} settings={_settingsLoadState}");
         GetTree().Quit();
     }
 
@@ -137,6 +143,40 @@ public partial class DesktopBuddy : Control
 
         SaveDesktopEvidence("user://milestone10-1-exported-screen.png");
         GD.Print($"BUDDY_DESKTOP_EXPORTED_EVIDENCE_OK screenshot={ProjectSettings.GlobalizePath("user://milestone10-1-exported-screen.png")} tray_rect={_tray.IndicatorRect} native_menu={_tray.NativeMenu}");
+        GetTree().Quit();
+    }
+
+    private async void VerifyTraySettings()
+    {
+        if (_tray is null)
+        {
+            throw new InvalidDataException("Tray settings verification requires an available exported Windows status indicator.");
+        }
+
+        if (_settings.Paused) Resume();
+
+        SetContext(BehaviourContextMode.FocusedEnvironment);
+        SetDensity(ActivityDensity.Calm);
+        _runtime.Brain.EvaluateNow();
+        var before = _runtime.Brain.DebugSnapshot.Candidates.ToDictionary(candidate => candidate.Id, candidate => candidate.Utility);
+
+        _tray.RequestForVerification(DesktopTrayAction.ContextAmbient);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _tray.RequestForVerification(DesktopTrayAction.DensityActive);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _runtime.Brain.EvaluateNow();
+        var changed = _runtime.Brain.DebugSnapshot.Candidates.Count(candidate =>
+            before.TryGetValue(candidate.Id, out var utility) && !Mathf.IsEqualApprox(utility, candidate.Utility));
+
+        if (changed == 0 || _runtime.Brain.Context != BehaviourContextMode.Ambient ||
+            _runtime.Brain.Density != ActivityDensity.Active ||
+            !_tray.HasExpectedSettingMenus(_runtime.Brain.Context, _runtime.Brain.Density))
+        {
+            throw new InvalidDataException("Tray setting selection did not update menu state and BehaviourBrain scoring.");
+        }
+
+        GD.Print($"BUDDY_TRAY_SCORING_CHANGED candidates={changed} context={_runtime.Brain.Context} density={_runtime.Brain.Density}");
+        LogAutonomy();
         GetTree().Quit();
     }
 
@@ -189,7 +229,7 @@ public partial class DesktopBuddy : Control
         var renderedBounds = DesktopCharacterLayoutPolicy.MeasureRenderedBounds(_runtime.Rig);
         AssertNormalHeight(scale, _layout.ExpectedRenderedHeight, renderedBounds.Size.Y);
         GD.Print($"BUDDY_DESKTOP_SCALE preset={scale} expected_height_px={_layout.ExpectedRenderedHeight:0.0} measured_height_px={renderedBounds.Size.Y:0.0} window_size={_layout.WindowSize} root_scale={_runtime.Rig.Scale}");
-        _tray?.Update(_settings.Paused, _interactionMode, scale);
+        _tray?.Update(_settings.Paused, _interactionMode, scale, _runtime.Brain.Context, _runtime.Brain.Density);
     }
 
     private void SetClickThrough(bool enabled)
@@ -207,21 +247,21 @@ public partial class DesktopBuddy : Control
         _interactionMode = !_interactionMode;
         _dragging = false;
         SetClickThrough(!_interactionMode);
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale);
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
     }
 
     private void Pause()
     {
         _settings.Paused = true;
         _runtime.Pause();
-        _tray?.Update(true, _interactionMode, _settings.Scale);
+        _tray?.Update(true, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
     }
 
     private void Resume()
     {
         _settings.Paused = false;
         _runtime.Resume();
-        _tray?.Update(false, _interactionMode, _settings.Scale);
+        _tray?.Update(false, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
     }
 
     private void HandleTray(DesktopTrayAction action)
@@ -236,23 +276,42 @@ public partial class DesktopBuddy : Control
             case DesktopTrayAction.Small: ApplyScale(DesktopScale.Small, false); break;
             case DesktopTrayAction.Normal: ApplyScale(DesktopScale.Normal, false); break;
             case DesktopTrayAction.Large: ApplyScale(DesktopScale.Large, false); break;
-            case DesktopTrayAction.CycleContext: CycleContext(); break;
-            case DesktopTrayAction.CycleDensity: CycleDensity(); break;
+            case DesktopTrayAction.ContextAmbient: SetContext(BehaviourContextMode.Ambient); break;
+            case DesktopTrayAction.ContextFocused: SetContext(BehaviourContextMode.FocusedEnvironment); break;
+            case DesktopTrayAction.ContextActiveGameplay: SetContext(BehaviourContextMode.ActiveGameplay); break;
+            case DesktopTrayAction.ContextMediaWatching: SetContext(BehaviourContextMode.MediaWatching); break;
+            case DesktopTrayAction.ContextSleepNight: SetContext(BehaviourContextMode.SleepNight); break;
+            case DesktopTrayAction.DensityVeryCalm: SetDensity(ActivityDensity.VeryCalm); break;
+            case DesktopTrayAction.DensityCalm: SetDensity(ActivityDensity.Calm); break;
+            case DesktopTrayAction.DensityNormal: SetDensity(ActivityDensity.Normal); break;
+            case DesktopTrayAction.DensityActive: SetDensity(ActivityDensity.Active); break;
             case DesktopTrayAction.Exit: ExitDesktop(); break;
             default: throw new ArgumentOutOfRangeException(nameof(action));
         }
     }
 
-    private void CycleContext()
+    private void SetContext(BehaviourContextMode context)
     {
-        _settings.Context = (BehaviourContextMode)(((int)_settings.Context + 1) % Enum.GetValues<BehaviourContextMode>().Length);
-        _runtime.Brain.Context = _settings.Context;
+        var old = _runtime.Brain.Context;
+        _settings.Context = context;
+        _runtime.Brain.Context = context;
+        _runtime.Brain.EvaluateNow();
+        _settings.Save();
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        GD.Print($"BUDDY_TRAY_SETTING type=context old={FormatContextDiagnostic(old)} new={FormatContextDiagnostic(context)}");
+        LogAutonomy();
     }
 
-    private void CycleDensity()
+    private void SetDensity(ActivityDensity density)
     {
-        _settings.Density = (ActivityDensity)(((int)_settings.Density + 1) % Enum.GetValues<ActivityDensity>().Length);
-        _runtime.Brain.Density = _settings.Density;
+        var old = _runtime.Brain.Density;
+        _settings.Density = density;
+        _runtime.Brain.Density = density;
+        _runtime.Brain.EvaluateNow();
+        _settings.Save();
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        GD.Print($"BUDDY_TRAY_SETTING type=density old={old} new={density}");
+        LogAutonomy();
     }
 
     private void ShowLab()
@@ -299,6 +358,18 @@ public partial class DesktopBuddy : Control
             $"window_transparent={DisplayServer.WindowGetFlag(DisplayServer.WindowFlags.Transparent)} per_pixel_transparency_allowed={perPixelTransparency} " +
             $"tray_status_indicator_supported={DisplayServer.HasFeature(DisplayServer.Feature.StatusIndicator)} settings_state={_settingsLoadState}");
     }
+
+    private void LogAutonomy() =>
+        GD.Print($"BUDDY_AUTONOMY brain={_runtime.Brain.Enabled} context={FormatContextDiagnostic(_runtime.Brain.Context)} density={_runtime.Brain.Density}");
+
+    private static string FormatContextDiagnostic(BehaviourContextMode context) => context switch
+    {
+        BehaviourContextMode.FocusedEnvironment => "Focused",
+        BehaviourContextMode.ActiveGameplay => "Active Gameplay",
+        BehaviourContextMode.MediaWatching => "Media Watching",
+        BehaviourContextMode.SleepNight => "Sleep / Night",
+        _ => "Ambient"
+    };
 
     private static void AssertNormalHeight(DesktopScale scale, float expectedHeight, float measuredHeight)
     {

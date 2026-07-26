@@ -37,6 +37,7 @@ public partial class CharacterLab : Control
     private SpinBox _scaleY = null!;
     private SpinBox _opacity = null!;
     private bool _updatingInspector;
+    private DesktopSettings _desktopSettings = null!;
 
     public override void _Ready()
     {
@@ -72,6 +73,10 @@ public partial class CharacterLab : Control
                 _expressionDriver, _behaviours, _brain, _simulatedTarget);
             return;
         }
+
+        _desktopSettings = DesktopSettings.Load();
+        _brain.Context = _desktopSettings.Context;
+        _brain.Density = _desktopSettings.Density;
 
         BuildInterface(package);
         _simulatedTarget.EnvironmentEvent += OnSimulatedEnvironmentEvent;

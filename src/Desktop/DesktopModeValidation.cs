@@ -62,9 +62,14 @@ public static class DesktopModeValidation
         Require(Enum.GetValues<DesktopTrayAction>().ToHashSet().IsSupersetOf(new[]
             { DesktopTrayAction.ShowLab, DesktopTrayAction.Pause, DesktopTrayAction.Resume, DesktopTrayAction.Move,
               DesktopTrayAction.ResetPosition, DesktopTrayAction.Small, DesktopTrayAction.Normal, DesktopTrayAction.Large,
-              DesktopTrayAction.CycleContext, DesktopTrayAction.CycleDensity, DesktopTrayAction.Exit }),
+              DesktopTrayAction.ContextAmbient, DesktopTrayAction.ContextFocused, DesktopTrayAction.ContextActiveGameplay,
+              DesktopTrayAction.ContextMediaWatching, DesktopTrayAction.ContextSleepNight, DesktopTrayAction.DensityVeryCalm,
+              DesktopTrayAction.DensityCalm, DesktopTrayAction.DensityNormal, DesktopTrayAction.DensityActive, DesktopTrayAction.Exit }),
             "The required tray actions are not all represented.");
-        checks++;
+        Require(Enum.GetValues<DesktopTrayAction>().Select(action => (int)action).Distinct().Count() ==
+                Enum.GetValues<DesktopTrayAction>().Length,
+            "Tray actions must use unique menu IDs.");
+        checks += 2;
         return checks;
     }
 

@@ -48,7 +48,7 @@ public partial class CharacterLab
             context.AddItem(label);
         }
         context.Select((int)_brain.Context);
-        context.ItemSelected += index => _brain.Context = (BehaviourContextMode)index;
+        context.ItemSelected += index => SetSharedContext((BehaviourContextMode)index);
         contextRow.AddChild(context);
         stack.AddChild(contextRow);
 
@@ -63,7 +63,7 @@ public partial class CharacterLab
             density.AddItem(label);
         }
         density.Select((int)_brain.Density);
-        density.ItemSelected += index => _brain.Density = (ActivityDensity)index;
+        density.ItemSelected += index => SetSharedDensity((ActivityDensity)index);
         densityRow.AddChild(density);
         stack.AddChild(densityRow);
 
@@ -146,6 +146,20 @@ public partial class CharacterLab
         _brainLogReadout.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         stack.AddChild(_brainLogReadout);
         return panel;
+    }
+
+    private void SetSharedContext(BehaviourContextMode context)
+    {
+        _brain.Context = context;
+        _desktopSettings.Context = context;
+        _desktopSettings.Save();
+    }
+
+    private void SetSharedDensity(ActivityDensity density)
+    {
+        _brain.Density = density;
+        _desktopSettings.Density = density;
+        _desktopSettings.Save();
     }
 
     private void StartAutonomousSimulation()
