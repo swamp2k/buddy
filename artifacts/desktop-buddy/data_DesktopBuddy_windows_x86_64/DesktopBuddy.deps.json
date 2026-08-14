@@ -11,7 +11,8 @@
         "dependencies": {
           "GodotSharp": "4.7.0",
           "runtimepack.Microsoft.NETCore.App.Runtime.win-x64": "8.0.28",
-          "runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64": "8.0.28"
+          "runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64": "8.0.28",
+          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
         },
         "runtime": {
           "DesktopBuddy.dll": {}
@@ -962,6 +963,18 @@
           }
         }
       },
+      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
+        "runtime": {
+          "Microsoft.Windows.SDK.NET.dll": {
+            "assemblyVersion": "10.0.19041.38",
+            "fileVersion": "10.0.19041.55"
+          },
+          "WinRT.Runtime.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.48161"
+          }
+        }
+      },
       "GodotSharp/4.7.0": {
         "runtime": {
           "lib/net8.0/GodotSharp.dll": {
@@ -984,6 +997,11 @@
       "sha512": ""
     },
     "runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64/8.0.28": {
+      "type": "runtimepack",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
       "type": "runtimepack",
       "serviceable": false,
       "sha512": ""

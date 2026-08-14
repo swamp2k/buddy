@@ -905,6 +905,49 @@
         }
       ]
     },
+    "ready_glance": {
+      "display_name": "Ready Glance",
+      "priority": "reaction",
+      "interruptibility": "fully",
+      "target_required": false,
+      "duration_scale_min": 1.0,
+      "duration_scale_max": 1.0,
+      "intensity_min": 0.72,
+      "intensity_max": 0.82,
+      "steps": [
+        {
+          "phase": "enter",
+          "duration_min": 0.16,
+          "duration_max": 0.18,
+          "actions": [
+            { "type": "attention", "id": "direction", "x": 0.22, "y": -0.08, "speed": 1.5 },
+            { "type": "expression", "id": "curious_attention", "value": 0.24 },
+            { "type": "secondary", "id": "perk" }
+          ]
+        },
+        {
+          "phase": "active",
+          "duration_min": 0.34,
+          "duration_max": 0.38,
+          "actions": [
+            { "type": "motion", "id": "head_tilt", "direction": 1, "intensity": 0.15, "duration": 0.34 },
+            { "type": "arm", "id": "armLift", "role": "target_side", "intensity": 0.08, "duration": 0.24, "easing": "ease_out" }
+          ]
+        },
+        {
+          "phase": "recover",
+          "duration_min": 0.44,
+          "duration_max": 0.48,
+          "actions": [
+            { "type": "expression", "id": "curious_attention", "value": 0.0 },
+            { "type": "attention", "id": "release", "speed": 1.0 },
+            { "type": "motion", "id": "settle", "duration": 0.36 },
+            { "type": "arm", "id": "armReset", "role": "both", "duration": 0.38, "easing": "damped_spring", "overshoot": 0.01 },
+            { "type": "secondary", "id": "reset" }
+          ]
+        }
+      ]
+    },
     "quiet_daydream": {
       "display_name": "Quiet Daydream",
       "priority": "ambient",

@@ -5,6 +5,7 @@ using DesktopBuddy.Behaviours;
 using DesktopBuddy.CharacterLab;
 using DesktopBuddy.CharacterPackages;
 using DesktopBuddy.Runtime;
+using DesktopBuddy.Context;
 using Godot;
 
 namespace DesktopBuddy.Desktop;
@@ -62,7 +63,7 @@ public static class DesktopModeValidation
         Require(Enum.GetValues<DesktopTrayAction>().ToHashSet().IsSupersetOf(new[]
             { DesktopTrayAction.ShowLab, DesktopTrayAction.Pause, DesktopTrayAction.Resume, DesktopTrayAction.Move,
               DesktopTrayAction.ResetPosition, DesktopTrayAction.Small, DesktopTrayAction.Normal, DesktopTrayAction.Large,
-              DesktopTrayAction.ContextAmbient, DesktopTrayAction.ContextFocused, DesktopTrayAction.ContextActiveGameplay,
+              DesktopTrayAction.ContextAutomatic, DesktopTrayAction.ContextAmbient, DesktopTrayAction.ContextFocused, DesktopTrayAction.ContextActiveGameplay,
               DesktopTrayAction.ContextMediaWatching, DesktopTrayAction.ContextSleepNight, DesktopTrayAction.DensityVeryCalm,
               DesktopTrayAction.DensityCalm, DesktopTrayAction.DensityNormal, DesktopTrayAction.DensityActive, DesktopTrayAction.Exit }),
             "The required tray actions are not all represented.");
@@ -70,6 +71,7 @@ public static class DesktopModeValidation
                 Enum.GetValues<DesktopTrayAction>().Length,
             "Tray actions must use unique menu IDs.");
         checks += 2;
+        checks += ContextDetectionValidation.Validate();
         return checks;
     }
 

@@ -150,9 +150,8 @@ public partial class CharacterLab
 
     private void SetSharedContext(BehaviourContextMode context)
     {
-        _brain.Context = context;
-        _desktopSettings.Context = context;
-        _desktopSettings.Save();
+        _contextController.SetManual(context);
+        PersistContext();
     }
 
     private void SetSharedDensity(ActivityDensity density)

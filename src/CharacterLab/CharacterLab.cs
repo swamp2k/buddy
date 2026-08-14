@@ -77,6 +77,7 @@ public partial class CharacterLab : Control
         _desktopSettings = DesktopSettings.Load();
         _brain.Context = _desktopSettings.Context;
         _brain.Density = _desktopSettings.Density;
+        InitializeContextDiagnostics();
 
         BuildInterface(package);
         _simulatedTarget.EnvironmentEvent += OnSimulatedEnvironmentEvent;

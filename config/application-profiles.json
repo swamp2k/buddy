@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "foreground_hold_seconds": 1.5,
+  "profiles": [
+    {
+      "id": "roblox-player",
+      "display_name": "Roblox",
+      "category": "Game",
+      "tags": ["game", "roblox"],
+      "matchers": [{ "process_name": "RobloxPlayerBeta.exe" }],
+      "context_hint": "ActiveGameplay",
+      "context_weight": 0.9,
+      "foreground_enter_event": "roblox_entered",
+      "foreground_exit_event": "roblox_exited",
+      "acknowledgement_enabled": true,
+      "acknowledgement_cooldown_seconds": 1800,
+      "acknowledgement_behaviour": "ready_glance"
+    },
+    {
+      "id": "desktop-buddy",
+      "display_name": "Desktop Buddy",
+      "category": "Buddy",
+      "tags": ["ignore-context"],
+      "matchers": [{ "process_name": "DesktopBuddy.exe" }],
+      "context_hint": "Ignore",
+      "context_weight": 1.0,
+      "acknowledgement_enabled": false
+    },
+    {
+      "id": "windows-explorer",
+      "display_name": "Windows desktop",
+      "category": "Desktop",
+      "tags": ["system", "ignore-context"],
+      "matchers": [{ "process_name": "explorer.exe" }],
+      "context_hint": "Ignore",
+      "context_weight": 1.0,
+      "acknowledgement_enabled": false
+    },
+    {
+      "id": "visual-studio",
+      "display_name": "Visual Studio",
+      "category": "FocusedWork",
+      "tags": ["editor"],
+      "matchers": [{ "process_name": "devenv.exe" }],
+      "context_hint": "FocusedEnvironment",
+      "context_weight": 0.8,
+      "acknowledgement_enabled": false
+    }
+  ]
+}

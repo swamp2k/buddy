@@ -89,7 +89,7 @@ public sealed class WindowsTrayService : IDisposable
         }
     }
 
-    public void Update(bool paused, bool moving, DesktopScale scale, BehaviourContextMode context, ActivityDensity density)
+    public void Update(bool paused, bool moving, DesktopScale scale, BehaviourContextMode context, ActivityDensity density, Context.ContextSelectionMode selection = Context.ContextSelectionMode.Manual, BehaviourContextMode detected = BehaviourContextMode.Ambient)
     {
         SetDisabled(DesktopTrayAction.Pause, paused);
         SetDisabled(DesktopTrayAction.Resume, !paused);
@@ -97,13 +97,13 @@ public sealed class WindowsTrayService : IDisposable
         SetChecked(DesktopTrayAction.Small, scale == DesktopScale.Small);
         SetChecked(DesktopTrayAction.Normal, scale == DesktopScale.Normal);
         SetChecked(DesktopTrayAction.Large, scale == DesktopScale.Large);
-        SetChecked(_contextMenu, _contextIndexes, ContextAction(context));
+        SetChecked(_contextMenu, _contextIndexes, selection == Context.ContextSelectionMode.Automatic ? DesktopTrayAction.ContextAutomatic : ContextAction(context));
         SetChecked(_densityMenu, _densityIndexes, DensityAction(density));
         _indicator.Tooltip = paused ? "Desktop Buddy (paused)" : "Desktop Buddy";
     }
 
     public bool HasExpectedSettingMenus(BehaviourContextMode context, ActivityDensity density) =>
-        _contextMenu.ItemCount == 5 && _densityMenu.ItemCount == 4 &&
+        _contextMenu.ItemCount == 6 && _densityMenu.ItemCount == 4 &&
         _contextIndexes.Values.Distinct().Count() == _contextIndexes.Count &&
         _densityIndexes.Values.Distinct().Count() == _densityIndexes.Count &&
         _contextMenu.IsItemChecked(_contextIndexes[ContextAction(context)]) &&
@@ -126,6 +126,7 @@ public sealed class WindowsTrayService : IDisposable
     private void AddSettingSubmenus()
     {
         _menu.AddSubmenuNodeItem("Context Mode", _contextMenu);
+        AddRadio(_contextMenu, _contextIndexes, "Automatic", DesktopTrayAction.ContextAutomatic);
         AddRadio(_contextMenu, _contextIndexes, "Ambient", DesktopTrayAction.ContextAmbient);
         AddRadio(_contextMenu, _contextIndexes, "Focused Environment", DesktopTrayAction.ContextFocused);
         AddRadio(_contextMenu, _contextIndexes, "Active Gameplay", DesktopTrayAction.ContextActiveGameplay);
@@ -189,6 +190,7 @@ public enum DesktopTrayAction
     Large = 8,
     Exit = 9,
     ContextAmbient = 100,
+    ContextAutomatic = 105,
     ContextFocused = 101,
     ContextActiveGameplay = 102,
     ContextMediaWatching = 103,

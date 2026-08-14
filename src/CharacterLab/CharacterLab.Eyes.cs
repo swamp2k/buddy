@@ -28,6 +28,7 @@ public partial class CharacterLab
         }
 
         UpdateBrainReadout((float)delta);
+        UpdateContextDiagnostics((float)delta);
         if (_attentionReadout is null || !IsInstanceValid(_attentionReadout))
         {
             return;
@@ -143,6 +144,8 @@ public partial class CharacterLab
         desktopPanel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         desktopScroll.AddChild(desktopPanel);
         _inspectorTabs.AddChild(desktopScroll);
+        var contextScroll = new ScrollContainer { Name = "Context", SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        var contextPanel = BuildContextInspector(); contextPanel.SizeFlagsHorizontal = SizeFlags.ExpandFill; contextScroll.AddChild(contextPanel); _inspectorTabs.AddChild(contextScroll);
         return _inspectorTabs;
     }
 

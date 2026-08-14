@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using DesktopBuddy.Autonomy;
+using DesktopBuddy.Context;
 using DesktopBuddy.Runtime;
 using Godot;
 
@@ -21,6 +22,12 @@ public partial class DesktopBuddy : Control
     private Vector2I _dragOffset;
     private double _nextSave;
     private double _nextDiagnostics;
+    private ContextController _contextController = null!;
+    private IContextSignalProvider _contextSignals = null!;
+    private double _nextContextPoll;
+    private bool _contextDebug;
+    private bool _applicationDebug;
+    private string? _lastApplicationDebugCandidate;
 
     public override void _Ready()
     {
@@ -30,6 +37,16 @@ public partial class DesktopBuddy : Control
         _runtime = CharacterRuntime.Load(ManifestPath, 18427);
         AddChild(_runtime.Rig);
         _runtime.Brain.Context = _settings.Context;
+        var contextConfig = ContextDetectionConfiguration.Load();
+        _contextDebug = arguments.Contains("--context-debug");
+        _applicationDebug = arguments.Contains("--application-debug") || _contextDebug;
+        _contextSignals = OperatingSystem.IsWindows()
+            ? new WindowsContextSignalProvider(contextConfig, new WindowsMediaSessionProvider(debug: _contextDebug))
+            : new NullContextSignalProvider();
+        _contextController = new ContextController(contextConfig, ApplyDetectedContext, _settings.Context);
+        if (_contextSignals is WindowsContextSignalProvider applicationSignals)
+            applicationSignals.ApplicationController.SemanticEvent += HandleApplicationEvent;
+        if (_settings.ContextSelection == ContextSelectionMode.Manual && _settings.ManualContext is { } manual) _contextController.SetManual(manual);
         _runtime.Brain.Density = _settings.Density;
         _localCharacterBounds = DesktopCharacterLayoutPolicy.MeasureUnscaledLocalBounds(_runtime.Rig);
 
@@ -52,7 +69,7 @@ public partial class DesktopBuddy : Control
         _tray = WindowsTrayService.TryCreate(this,
             action => _trayActions.Enqueue(() => HandleTray(action)), out var trayDiagnostic);
         GD.Print($"BUDDY_DESKTOP_TRAY status={( _tray is null ? "unavailable" : "available")} detail={trayDiagnostic}");
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
         LogAutonomy();
         if (_tray is null)
         {
@@ -72,6 +89,7 @@ public partial class DesktopBuddy : Control
     {
         if (!_initialized) return;
         while (_trayActions.TryDequeue(out var action)) action();
+        if (Time.GetTicksMsec() / 1000.0 >= _nextContextPoll) { var snapshot=_contextSignals.Capture(); _contextController.Update(snapshot); if(_contextDebug) GD.Print($"BUDDY_CONTEXT_SIGNAL foreground={snapshot.ForegroundProcessName ?? "none"} fullscreen={snapshot.ForegroundIsFullscreen} idle={snapshot.UserIdleDuration.TotalSeconds:0.0}s activity_ratio={snapshot.RecentInputActivityRatio:0.00} media={snapshot.MediaPlaybackStatus} media_relevant={snapshot.MediaAppearsForegroundRelevant} night={snapshot.IsConfiguredNightWindow}"); if (_applicationDebug && _contextSignals is WindowsContextSignalProvider apps) { var candidate=apps.ApplicationController.CandidateProfileId ?? "none"; if (!string.Equals(candidate, _lastApplicationDebugCandidate, StringComparison.Ordinal)) { var candidateSince=apps.ApplicationController.CandidateSince; var hold=candidateSince is null ? 0 : (snapshot.Timestamp-candidateSince.Value).TotalSeconds; GD.Print($"BUDDY_APPLICATION_CANDIDATE process={snapshot.ForegroundProcessName ?? "none"} profile={snapshot.ApplicationIdentity?.ProfileId ?? "unknown"} category={snapshot.ApplicationIdentity?.Category} confidence={snapshot.ApplicationIdentity?.Confidence:0.00} candidate={candidate} hold={hold:0.0}/{apps.ApplicationController.RequiredHold.TotalSeconds:0.0}"); _lastApplicationDebugCandidate=candidate; } } _nextContextPoll=Time.GetTicksMsec()/1000.0+.5; }
         if (Time.GetTicksMsec() / 1000.0 >= _nextSave)
         {
             SavePosition();
@@ -112,6 +130,7 @@ public partial class DesktopBuddy : Control
     public override void _ExitTree()
     {
         SavePosition();
+        if (_contextSignals is IDisposable disposable) disposable.Dispose();
         _tray?.Dispose();
     }
 
@@ -229,7 +248,7 @@ public partial class DesktopBuddy : Control
         var renderedBounds = DesktopCharacterLayoutPolicy.MeasureRenderedBounds(_runtime.Rig);
         AssertNormalHeight(scale, _layout.ExpectedRenderedHeight, renderedBounds.Size.Y);
         GD.Print($"BUDDY_DESKTOP_SCALE preset={scale} expected_height_px={_layout.ExpectedRenderedHeight:0.0} measured_height_px={renderedBounds.Size.Y:0.0} window_size={_layout.WindowSize} root_scale={_runtime.Rig.Scale}");
-        _tray?.Update(_settings.Paused, _interactionMode, scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(_settings.Paused, _interactionMode, scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
     }
 
     private void SetClickThrough(bool enabled)
@@ -247,21 +266,21 @@ public partial class DesktopBuddy : Control
         _interactionMode = !_interactionMode;
         _dragging = false;
         SetClickThrough(!_interactionMode);
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
     }
 
     private void Pause()
     {
         _settings.Paused = true;
         _runtime.Pause();
-        _tray?.Update(true, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(true, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
     }
 
     private void Resume()
     {
         _settings.Paused = false;
         _runtime.Resume();
-        _tray?.Update(false, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(false, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
     }
 
     private void HandleTray(DesktopTrayAction action)
@@ -276,6 +295,7 @@ public partial class DesktopBuddy : Control
             case DesktopTrayAction.Small: ApplyScale(DesktopScale.Small, false); break;
             case DesktopTrayAction.Normal: ApplyScale(DesktopScale.Normal, false); break;
             case DesktopTrayAction.Large: ApplyScale(DesktopScale.Large, false); break;
+            case DesktopTrayAction.ContextAutomatic: SetAutomaticContext(); break;
             case DesktopTrayAction.ContextAmbient: SetContext(BehaviourContextMode.Ambient); break;
             case DesktopTrayAction.ContextFocused: SetContext(BehaviourContextMode.FocusedEnvironment); break;
             case DesktopTrayAction.ContextActiveGameplay: SetContext(BehaviourContextMode.ActiveGameplay); break;
@@ -292,14 +312,31 @@ public partial class DesktopBuddy : Control
 
     private void SetContext(BehaviourContextMode context)
     {
-        var old = _runtime.Brain.Context;
-        _settings.Context = context;
-        _runtime.Brain.Context = context;
-        _runtime.Brain.EvaluateNow();
+        _contextController.SetManual(context);
+        _settings.ContextSelection = ContextSelectionMode.Manual; _settings.ManualContext = context;
         _settings.Save();
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
-        GD.Print($"BUDDY_TRAY_SETTING type=context old={FormatContextDiagnostic(old)} new={FormatContextDiagnostic(context)}");
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
+        GD.Print($"BUDDY_CONTEXT_OVERRIDE new={FormatContextDiagnostic(context)} source=tray");
         LogAutonomy();
+    }
+    private void SetAutomaticContext() { _contextController.SetAutomatic(); _settings.ContextSelection=ContextSelectionMode.Automatic; _settings.ManualContext=null; _settings.Save(); _tray?.Update(_settings.Paused,_interactionMode,_settings.Scale,_runtime.Brain.Context,_runtime.Brain.Density,_contextController.SelectionMode,_contextController.Applied); GD.Print("BUDDY_CONTEXT_OVERRIDE old=Manual new=Automatic source=tray"); }
+    private void ApplyDetectedContext(BehaviourContextMode context, ContextChangeSource source) { _settings.Context=context; _runtime.Brain.Context=context; _runtime.Brain.EvaluateNow(); }
+
+    private void HandleApplicationEvent(IdentitySemanticEvent applicationEvent)
+    {
+        if (!applicationEvent.IsNewIdentity) return;
+        var signals = _contextSignals as WindowsContextSignalProvider;
+        var identity = signals?.ApplicationController.Current;
+        GD.Print($"BUDDY_APPLICATION_STABLE profile={applicationEvent.IdentityId} category={applicationEvent.Category} match={identity?.MatchKind} reason={identity?.DiagnosticReason}");
+        if (!string.IsNullOrWhiteSpace(applicationEvent.ExitEvent)) GD.Print($"BUDDY_APPLICATION_EVENT event={applicationEvent.ExitEvent}");
+        if (!string.IsNullOrWhiteSpace(applicationEvent.EnterEvent)) GD.Print($"BUDDY_APPLICATION_EVENT event={applicationEvent.EnterEvent}");
+        if (!applicationEvent.AcknowledgementRequested || identity?.Profile?.AcknowledgementBehaviour is not { Length: > 0 } behaviour) return;
+        if (_contextController.SelectionMode == ContextSelectionMode.Manual || !(identity.Tags?.Contains("game", StringComparer.OrdinalIgnoreCase) ?? false)) return;
+        if (_runtime.Behaviours.RunBehaviour(behaviour))
+        {
+            signals!.ApplicationController.Acknowledge(applicationEvent.IdentityId, applicationEvent.Timestamp);
+            GD.Print($"BUDDY_APPLICATION_EVENT event={applicationEvent.EnterEvent ?? "known_game_entered"} acknowledgement={behaviour}");
+        }
     }
 
     private void SetDensity(ActivityDensity density)
@@ -309,7 +346,7 @@ public partial class DesktopBuddy : Control
         _runtime.Brain.Density = density;
         _runtime.Brain.EvaluateNow();
         _settings.Save();
-        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density);
+        _tray?.Update(_settings.Paused, _interactionMode, _settings.Scale, _runtime.Brain.Context, _runtime.Brain.Density, _contextController.SelectionMode, _contextController.Applied);
         GD.Print($"BUDDY_TRAY_SETTING type=density old={old} new={density}");
         LogAutonomy();
     }

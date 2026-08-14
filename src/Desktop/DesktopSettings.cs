@@ -13,13 +13,15 @@ public enum DesktopScale
 
 public sealed class DesktopSettings
 {
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 3;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public int? PositionX { get; set; }
     public int? PositionY { get; set; }
     public DesktopScale Scale { get; set; } = DesktopScale.Normal;
     public BehaviourContextMode Context { get; set; } = BehaviourContextMode.Ambient;
+    public global::DesktopBuddy.Context.ContextSelectionMode ContextSelection { get; set; } = global::DesktopBuddy.Context.ContextSelectionMode.Automatic;
+    public BehaviourContextMode? ManualContext { get; set; }
     public ActivityDensity Density { get; set; } = ActivityDensity.Calm;
     public bool Paused { get; set; }
     public int FpsCap { get; set; } = 30;
@@ -44,9 +46,20 @@ public sealed class DesktopSettings
         {
             using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
             var settings = JsonSerializer.Deserialize<DesktopSettings>(file.GetAsText());
-            if (settings is null || settings.SchemaVersion != CurrentSchemaVersion)
+            if (settings is null)
             {
                 loadState = $"incompatible settings schema={settings?.SchemaVersion.ToString() ?? "missing"}; reset to schema={CurrentSchemaVersion}";
+                return new DesktopSettings();
+            }
+            if (settings.SchemaVersion == 2)
+            {
+                settings.SchemaVersion = CurrentSchemaVersion;
+                settings.ContextSelection = global::DesktopBuddy.Context.ContextSelectionMode.Manual;
+                settings.ManualContext = settings.Context;
+            }
+            else if (settings.SchemaVersion != CurrentSchemaVersion)
+            {
+                loadState = $"incompatible settings schema={settings.SchemaVersion}; reset to schema={CurrentSchemaVersion}";
                 return new DesktopSettings();
             }
 
@@ -65,8 +78,20 @@ public sealed class DesktopSettings
 
     public void Save()
     {
-        using var file = Godot.FileAccess.Open("user://desktop_settings.json", Godot.FileAccess.ModeFlags.Write);
-        file.StoreString(JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        try
+        {
+            using var file = Godot.FileAccess.Open("user://desktop_settings.json", Godot.FileAccess.ModeFlags.Write);
+            if (file is null)
+            {
+                GD.PushWarning("Desktop settings could not be saved because the Godot user-data path is unavailable.");
+                return;
+            }
+            file.StoreString(JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch (Exception exception)
+        {
+            GD.PushWarning($"Desktop settings could not be saved: {exception.Message}");
+        }
     }
 }
 

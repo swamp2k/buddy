@@ -1,0 +1,14 @@
+{
+  "poll_seconds": 0.5,
+  "active_seconds": 3,
+  "recent_seconds": 15,
+  "quiet_seconds": 30,
+  "inactive_seconds": 120,
+  "night_start_hour": 23,
+  "night_end_hour": 7,
+  "fullscreen_tolerance_px": 6,
+  "score_margin": 0.12,
+  "minimum_dwell_seconds": 12,
+  "entry_hold_seconds": { "ambient": 5, "focused": 2, "gameplay": 3, "media": 3, "night": 30 },
+  "exit_hold_seconds": { "ambient": 3, "focused": 4, "gameplay": 5, "media": 5, "night": 15 }
+}
