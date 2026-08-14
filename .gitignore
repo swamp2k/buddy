@@ -1,7 +1,10 @@
 .godot/
 .vs/
+.validation-appdata-export/
+.validation-appdata/
 bin/
 obj/
+desktop-buddy/
 *.user
 *.suo
 
